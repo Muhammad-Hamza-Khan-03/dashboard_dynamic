@@ -1,10 +1,12 @@
 # Dashboard Dynamic — Data Analysis & Dashboard Workspace
 
-An exploratory application combining a **Next.js / React** interface with a **Flask** data backend. It connects dataset tools, a configurable dashboard canvas, and AI-assisted analysis.
+Exploratory Next.js and Flask data workspace for dataset upload, editable chart and table nodes, and dashboard/report composition. React Flow, TypeScript and charting libraries handle the canvas; Python data tools and SQLite handle analysis and persistence. AI-assisted analysis uses the separately maintained InsightAI toolkit.
 
-[Case study](https://hamza-khan-portfolio.hamzakhan102003.chatgpt.site/projects/dashboard-dynamic/) · [Author portfolio](https://hamza-khan-portfolio.hamzakhan102003.chatgpt.site/) · [LinkedIn](https://www.linkedin.com/in/muhammadhamzakhan/)
+[Case study](https://muhammadhamzakhan.vercel.app/projects/dashboard-dynamic/) · [Author portfolio](https://muhammadhamzakhan.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/muhammadhamzakhan/)
 
 ## What the code contains
+
+Start with a synthetic CSV. Check one chart or statistic node, save the dashboard, and reopen it. Treat authentication and provider keys as separate local configuration.
 
 - Dataset upload and management, with column and row editing routes.
 - Statistics tools and background task handling.
@@ -85,4 +87,4 @@ This repository demonstrates how data processing, AI analysis, and interactive d
 
 ## Contact
 
-[Portfolio](https://hamza-khan-portfolio.hamzakhan102003.chatgpt.site/) · [LinkedIn](https://www.linkedin.com/in/muhammadhamzakhan/) · [Email](mailto:hamzakhan102003@gmail.com)
+[Portfolio](https://muhammadhamzakhan.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/muhammadhamzakhan/) · [Email](mailto:hamzakhan102003@gmail.com)
