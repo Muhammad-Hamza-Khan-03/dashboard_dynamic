@@ -102,7 +102,7 @@ Asking questions about PDFs also needs `pip install "unstructured[pdf]"` plus th
 
 ## Side experiment: fine-tuning Llama 3 8B
 
-`fine_tune_model/` holds a notebook that fine-tunes a 4-bit quantised Llama 3 8B with LoRA on the Alpaca-cleaned dataset, intended as a code model for the analysis agent, plus a HumanEval output file from that run (pass@1 59.8 recorded in the filename). It is not used by the app.
+`fine_tune_model/` holds a notebook that fine-tunes a 4-bit quantised Llama 3 8B with LoRA on the Alpaca-cleaned dataset, intended as a code model for the analysis agent, plus a HumanEval output file from that run (pass@1 59.8 recorded in the filename).
 
 ## Project layout
 
