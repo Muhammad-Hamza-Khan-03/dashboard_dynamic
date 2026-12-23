@@ -9,7 +9,7 @@ pandas<3
 scipy
 matplotlib
 plotly
-pyecharts
+pyecharts==2.0.8  # 2.1 switches to ECharts 6, where axis labels overlap the zoom slider
 openpyxl
 xlrd
 lxml

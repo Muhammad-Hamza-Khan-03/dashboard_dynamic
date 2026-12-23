@@ -541,7 +541,7 @@ pydantic-settings==2.16.4
     # via
     #   chromadb
     #   langchain-community
-pyecharts==2.1.0
+pyecharts==2.0.8
     # via -r requirements.in
 pygments==2.21.1
     # via

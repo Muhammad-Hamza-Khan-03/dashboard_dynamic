@@ -202,6 +202,7 @@ const ChartModal: React.FC<ChartModalProps> = ({
             }
           },
           toolbox: {
+            bottom: 0, // keeps the icons clear of the legend
             feature: {
               dataZoom: {},
               restore: {},
