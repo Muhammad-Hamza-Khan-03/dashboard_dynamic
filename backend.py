@@ -1,6 +1,6 @@
 global app
 
-from langchain_chroma import Chroma
+from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_openai import OpenAIEmbeddings
 from scipy import stats
 import numpy as np
@@ -40,9 +40,9 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
 import base64
 # from flask_utils.db import init_db, init_stats_db
-from flask_utils.pdf_processing_utils import decompress_content, get_model, get_num_images, initialize_nltk, process_document_file
+from flask_utils.pdf_processing_utils import decompress_content, get_model, initialize_nltk, process_document_file
 from flask_utils.upload_utils import handle_json_upload,handle_xml_upload,process_document_content 
-from flask_utils.init_db import init_db, init_stats_db
+from flask_utils.init_db import connection_pool, init_db, init_stats_db
 from flask_utils.task_utils import create_stats_task
 import os
 import matplotlib
@@ -6733,7 +6733,7 @@ def check_document_processing(process_id):
         
 @app.route('/query-document/<user_id>/<file_id>', methods=['POST'])
 def query_document(user_id, file_id):
-    """Query a processed document with natural language using Chroma."""
+    """Query a processed document with natural language using vector search."""
     try:
         data = request.json
         query = data.get('query')
@@ -6745,7 +6745,7 @@ def query_document(user_id, file_id):
         if not query:
             return jsonify({'error': 'Query is required'}), 400
         
-        # Get Chroma DB path
+        # Get the vector store path (table name predates the move off Chroma)
         with connection_pool.get_connection() as conn:
             c = conn.cursor()
             c.execute("""
@@ -6761,11 +6761,10 @@ def query_document(user_id, file_id):
             persist_directory = result[0]
         
         # Load the vector store
-        embeddings = OpenAIEmbeddings()
-        vectorstore = Chroma(
-            persist_directory=persist_directory,
-            embedding_function=embeddings
-        )
+        index_path = os.path.join(persist_directory, 'vectors.json')
+        if not os.path.exists(index_path):
+            return jsonify({'error': 'Search index not found. Process this document again.'}), 404
+        vectorstore = InMemoryVectorStore.load(index_path, OpenAIEmbeddings())
         
         # Search for relevant documents
         docs = vectorstore.similarity_search(query, k=5)
@@ -6803,8 +6802,6 @@ def query_document(user_id, file_id):
         
         # Get images if available
         image_data = []
-        images_num = get_num_images()
-        print("images_num",images_num)
         if include_images:
             with connection_pool.get_connection() as conn:
                 c = conn.cursor()
@@ -6812,8 +6809,7 @@ def query_document(user_id, file_id):
                     SELECT image_id, doc_id, summary, image_data
                     FROM document_images
                     WHERE file_id = ?
-                    LIMIT ?
-                """, (file_id,images_num,))
+                """, (file_id,))
             
                 images = c.fetchall()
                 for image in images:

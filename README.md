@@ -1,8 +1,8 @@
 # Dashboard Dynamic: Next.js and Flask workspace for uploading data, building drag-and-drop dashboards and asking an AI about your data
 
-Dashboard Dynamic is a full-stack web app for small-team data analysis. You upload a file (CSV, Excel, JSON, SQLite, PDF, Word and more), clean and edit it in a table, run statistics and pivot tables, then drag charts, tables, stat cards and text boxes onto a React Flow canvas to build a dashboard you can save and export as images or PDF. You can also ask questions about a dataset in plain English (answered by the InsightAI agent library with Groq or OpenAI models) or about a PDF (answered with retrieval from a Chroma vector store). Next.js 15 and TypeScript run the frontend with Clerk sign-in; a Flask backend with pandas, Plotly and SQLite does the data work. It is a working prototype, not a hosted product.
+Dashboard Dynamic is a full-stack web app for small-team data analysis. You upload a file (CSV, Excel, JSON, SQLite, PDF, Word and more), clean and edit it in a table, run statistics and pivot tables, then drag charts, tables, stat cards and text boxes onto a React Flow canvas to build a dashboard you can save and export as images or PDF. You can also ask questions about a dataset in plain English (answered by the InsightAI agent library with Groq or OpenAI models) or about a PDF (answered with retrieval over a local vector index). Next.js 15 and TypeScript run the frontend with Clerk sign-in; a Flask backend with pandas, Plotly and SQLite does the data work. It is a working prototype, not a hosted product.
 
-**Topics:** data visualization · dashboard builder · business intelligence · Next.js · React · TypeScript · React Flow · Recharts · ECharts · Plotly · Tailwind CSS · shadcn/ui · Clerk authentication · Python · Flask · pandas · SQLite · LangChain · Chroma · RAG · Groq · OpenAI · LLM · ReportLab
+**Topics:** data visualization · dashboard builder · business intelligence · Next.js · React · TypeScript · React Flow · Recharts · ECharts · Plotly · Tailwind CSS · shadcn/ui · Clerk authentication · Python · Flask · pandas · SQLite · LangChain · RAG · Groq · OpenAI · LLM · ReportLab
 
 ## Demo
 
@@ -26,7 +26,7 @@ Dashboard Dynamic is a full-stack web app for small-team data analysis. You uplo
 | Dashboards | React Flow canvas with chart, table, stat card and text nodes; resize, drag, theme, layout templates; save and reload |
 | Export | Dashboard to images, pre-rendered PDF (ReportLab) or MDX report |
 | Ask your data | Natural-language questions about a table through the InsightAI agent library; history of past answers; generated reports and charts |
-| Ask your documents | PDF text split into chunks, embedded with OpenAI and stored in Chroma, then queried |
+| Ask your documents | PDF text split into chunks, embedded with OpenAI, saved to a local index, then queried |
 | AI dashboard | Describe a dashboard and a Groq model (DeepSeek R1 Distill Llama 70B) proposes charts and a layout |
 
 ## Architecture
@@ -44,11 +44,11 @@ flowchart LR
     files["Upload, parse, edit"]
     stats["Background statistics tasks"]
     qa["InsightAI agent<br/>(Groq / OpenAI)"]
-    doc["PDF QA<br/>LangChain + Chroma"]
+    doc["PDF QA<br/>LangChain"]
     exp["Graphs (Plotly), export<br/>images, PDF, MDX"]
   end
   db[("SQLite<br/>user_files.db")]
-  vec[("Chroma<br/>embeddings")]
+  vec[("Embedding<br/>index files")]
   upload --> files --> db
   upload --> stats --> db
   board --> exp
@@ -67,7 +67,7 @@ Every uploaded table lives in one SQLite file keyed by user ID and file ID, whic
 | Auth | Clerk |
 | Backend | Python, Flask, Flask-CORS, Flask-Caching |
 | Data | pandas, NumPy, SciPy, SQLite |
-| AI | InsightAI, LangChain, Chroma, OpenAI embeddings, Groq SDK |
+| AI | InsightAI, LangChain, OpenAI embeddings, Groq SDK |
 | Documents and reports | Unstructured, pypdf, ReportLab |
 
 ## Run it locally
