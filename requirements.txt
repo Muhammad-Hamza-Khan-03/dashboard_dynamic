@@ -337,8 +337,6 @@ openai==2.54.0
     #   langchain-openai
 openpyxl==3.1.5
     # via -r requirements.in
-orjson==3.10.5 ; python_full_version < '3.13'
-    # via -r requirements.in
 packaging==25.0
     # via
     #   langchain-core

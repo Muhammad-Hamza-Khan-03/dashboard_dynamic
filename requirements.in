@@ -27,4 +27,3 @@ langchain-core<1
 langchain-community>=0.3.27,<1
 langchain-groq<1
 langchain-openai<1
-orjson==3.10.5; python_version < '3.13'  # 3.10.6-3.13.0 have a critical buffer overflow with no fix yet

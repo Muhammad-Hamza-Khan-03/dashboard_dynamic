@@ -95,7 +95,7 @@ Asking questions about PDFs also needs `pip install "unstructured[pdf]"` plus th
 
 - `backend.py` is one file of about 7,000 lines; splitting it into Flask blueprints (files, stats, dashboards, AI, export) is the obvious next step.
 - One shared SQLite file for all users; fine locally, not for concurrent production use.
-- Only one automated test so far: `python -m unittest discover tests`.
+- Only two small automated tests so far: `python -m unittest discover tests`.
 
 ## Side experiment: fine-tuning Llama 3 8B
 
