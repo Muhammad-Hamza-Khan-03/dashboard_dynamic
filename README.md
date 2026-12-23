@@ -8,11 +8,11 @@ Dashboard Dynamic is a full-stack web app for small-team data analysis. You uplo
 
 [![Demo: from spreadsheet to dashboard](docs/demo/demo.gif)](docs/demo/demo.mp4)
 
-[Watch the full demo with sound (24 s, MP4)](docs/demo/demo.mp4). All data shown is synthetic.
+[Watch the full demo with sound (25 s, MP4)](docs/demo/demo.mp4). All data shown is synthetic. Music: Sascha Ende, [ende.app](https://ende.app/en) (CC BY 4.0).
 
-| Dashboard canvas | Chart builder |
+| Dashboard canvas | Themes |
 |---|---|
-| ![Dashboard with stat cards, bar, line and pie charts](docs/demo/dashboard.jpg) | ![Chart builder with live preview](docs/demo/chart-builder.jpg) |
+| ![Dashboard with stat cards, bar, line and pie charts](docs/demo/dashboard.jpg) | ![Dashboard canvas with the theme picker open](docs/demo/themes.jpg) |
 | **Column analysis** | **Data table** |
 | ![Box plot, histogram and Q-Q plot for a column](docs/demo/analysis.jpg) | ![Editable data table with column filters](docs/demo/data-table.jpg) |
 
