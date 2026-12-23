@@ -136,24 +136,6 @@ const PlotWithDebug: React.FC<{
           config={config}
           style={style}
         />
-        
-        <Button 
-          variant="ghost" 
-          size="sm" 
-          className="absolute bottom-1 right-1 h-6 opacity-50 hover:opacity-100"
-          onClick={() => setShowDebugInfo(!showDebugInfo)}
-        >
-          <Bug className="h-3 w-3 mr-1" />
-          <span className="text-[10px]">Debug</span>
-        </Button>
-        
-        {showDebugInfo && (
-          <div className="mt-2 w-full max-h-40 overflow-auto bg-gray-50 p-2 rounded border text-xs">
-            <pre className="whitespace-pre-wrap break-words">
-              {JSON.stringify({plotData, layout}, null, 2)}
-            </pre>
-          </div>
-        )}
       </div>
     );
   } catch (err) {
@@ -186,6 +168,7 @@ interface ColumnStatistics {
   ready: boolean;
   data_type: string;
   basic_stats: {
+    std_dev?: number;
     min?: number;
     max?: number;
     mean?: number;
@@ -803,7 +786,7 @@ const AnalysisModal = ({ fileId, userId, isOpen, onClose, fileChanged=false}: An
                   <dl className="space-y-1 text-sm">
                     <div className="grid grid-cols-2">
                       <dt className="text-gray-600">Std Dev:</dt>
-                      <dd className="font-mono">{Math.sqrt(stats.shape_stats.skewness || 0).toFixed(3)}</dd>
+                      <dd className="font-mono">{stats.basic_stats.std_dev?.toFixed(3) ?? 'N/A'}</dd>
                     </div>
                     <div className="grid grid-cols-2">
                       <dt className="text-gray-600">IQR:</dt>

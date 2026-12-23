@@ -195,10 +195,6 @@ const ChartModal: React.FC<ChartModalProps> = ({
           showOutliers: options.showOutliers,
           stackType: options.stackType,
           // Common chart options
-          title: {
-            text: 'Preview',
-            left: 'center'
-          },
           tooltip: {
             trigger: 'axis',
             axisPointer: {

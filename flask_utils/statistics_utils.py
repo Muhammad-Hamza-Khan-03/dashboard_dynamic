@@ -74,6 +74,7 @@ def calculate_column_statistics_chunked(df, column_name, chunk_size=10000):
             'min': float(min_val),
             'max': float(max_val),
             'mean': float(mean),
+            'std_dev': float(clean_data.std()) if count > 1 else 0.0,
             'median': float(median),
             'mode': float(mode_value) if mode_value is not None else None,
             'count': int(count),
