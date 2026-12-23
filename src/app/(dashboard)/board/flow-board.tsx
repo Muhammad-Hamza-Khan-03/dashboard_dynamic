@@ -8,6 +8,7 @@ import {
   useEdgesState,
   Node,
   NodeTypes,
+  ReactFlowInstance,
   ReactFlowProvider,
   Panel,
   NodeMouseHandler,
@@ -112,7 +113,7 @@ interface FlowBoardProps {
   onStatCardPositionChange: (id: string, position: Position) => void;
   onStatCardRemove: (id: string) => void;
   maximizedChart: string | null;
-  onAreaClick: (event: React.MouseEvent<HTMLDivElement>) => void;
+  onAreaClick: (position: { x: number; y: number }) => void;
 }
 
 const FlowBoard: React.FC<FlowBoardProps> = ({
@@ -136,6 +137,7 @@ const FlowBoard: React.FC<FlowBoardProps> = ({
   onAreaClick,
 }) => {
   const { boardTheme: theme } = useTheme();
+  const flowRef = useRef<Pick<ReactFlowInstance, 'screenToFlowPosition'> | null>(null);
   
   // Define node types with our resizable chart node
   const nodeTypes = {
@@ -346,7 +348,9 @@ const FlowBoard: React.FC<FlowBoardProps> = ({
 
   const handlePaneClick = useCallback((event: React.MouseEvent) => {
     if (!(event.target as HTMLElement).closest('.react-flow__node')) {
-      onAreaClick(event as React.MouseEvent<HTMLDivElement>);
+      // screen -> canvas coordinates, so items land under the cursor at any zoom or pan
+      const position = flowRef.current?.screenToFlowPosition({ x: event.clientX, y: event.clientY });
+      if (position) onAreaClick(position);
     }
   }, [onAreaClick]);
 
@@ -379,6 +383,7 @@ const FlowBoard: React.FC<FlowBoardProps> = ({
           onNodeDragStop={onNodeDragStop}
           nodeTypes={nodeTypes}
           onClick={handlePaneClick}
+          onInit={(instance) => { flowRef.current = instance; }}
           fitView
           minZoom={0.1}
           maxZoom={5}

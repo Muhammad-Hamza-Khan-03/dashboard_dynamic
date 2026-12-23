@@ -1,11 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { Viewer, Worker } from '@react-pdf-viewer/core';
-import { defaultLayoutPlugin } from '@react-pdf-viewer/default-layout';
-
-// Import styles
-import '@react-pdf-viewer/core/lib/styles/index.css';
-import '@react-pdf-viewer/default-layout/lib/styles/index.css';
-
 interface PDFViewerProps {
   fileId: string;
   userId: string;
@@ -15,9 +8,6 @@ const PDFViewer: React.FC<PDFViewerProps> = ({ fileId, userId }) => {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  // Create plugin instance
-  const defaultLayoutPluginInstance = defaultLayoutPlugin();
 
   useEffect(() => {
     if (!fileId || !userId) return;
@@ -65,12 +55,7 @@ const PDFViewer: React.FC<PDFViewerProps> = ({ fileId, userId }) => {
 
   return (
     <div className="h-screen w-full">
-      <Worker workerUrl="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js">
-        <Viewer
-          fileUrl={pdfUrl}
-          plugins={[defaultLayoutPluginInstance]}
-        />
-      </Worker>
+      <iframe src={new URL(pdfUrl, 'http://localhost:5000/').href} title="PDF preview" className="h-full w-full border-0" />
     </div>
   );
 };

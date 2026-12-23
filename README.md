@@ -2,7 +2,7 @@
 
 Dashboard Dynamic is a full-stack web app for small-team data analysis. You upload a file (CSV, Excel, JSON, SQLite, PDF, Word and more), clean and edit it in a table, run statistics and pivot tables, then drag charts, tables, stat cards and text boxes onto a React Flow canvas to build a dashboard you can save and export as images or PDF. You can also ask questions about a dataset in plain English (answered by the InsightAI agent library with Groq or OpenAI models) or about a PDF (answered with retrieval from a Chroma vector store). Next.js 15 and TypeScript run the frontend with Clerk sign-in; a Flask backend with pandas, Plotly and SQLite does the data work. It is a working prototype, not a hosted product.
 
-**Topics:** data visualization · dashboard builder · business intelligence · Next.js · React · TypeScript · React Flow · Recharts · ECharts · Plotly · Tailwind CSS · shadcn/ui · Zustand · Clerk authentication · Python · Flask · pandas · SQLite · LangChain · Chroma · RAG · Groq · OpenAI · LLM · ReportLab
+**Topics:** data visualization · dashboard builder · business intelligence · Next.js · React · TypeScript · React Flow · Recharts · ECharts · Plotly · Tailwind CSS · shadcn/ui · Clerk authentication · Python · Flask · pandas · SQLite · LangChain · Chroma · RAG · Groq · OpenAI · LLM · ReportLab
 
 ## What it does
 
@@ -26,7 +26,6 @@ flowchart LR
     auth["Clerk sign-in<br/>middleware"]
     upload["/upload<br/>table editor, stats, pivots"]
     board["/board<br/>React Flow canvas"]
-    ws["/DataWorkspace"]
     aiapi["/api/ai/dashboard<br/>Groq"]
   end
   subgraph flask["Flask backend (port 5000), about 60 routes"]
@@ -42,8 +41,6 @@ flowchart LR
   upload --> stats --> db
   board --> exp
   board -->|save dashboard| db
-  ws --> qa --> db
-  ws --> doc --> vec
   aiapi --> groq[("Groq API")]
 ```
 
@@ -53,13 +50,13 @@ Every uploaded table lives in one SQLite file keyed by user ID and file ID, whic
 
 | Layer | Tools |
 |---|---|
-| Frontend | Next.js 15 (App Router), React 18, TypeScript, Tailwind CSS, shadcn/ui, Zustand |
+| Frontend | Next.js 15 (App Router), React 18, TypeScript, Tailwind CSS, shadcn/ui |
 | Canvas and charts | React Flow (@xyflow/react), Recharts, ECharts, Plotly.js |
 | Auth | Clerk |
 | Backend | Python, Flask, Flask-CORS, Flask-Caching |
 | Data | pandas, NumPy, SciPy, SQLite |
 | AI | InsightAI, LangChain, Chroma, OpenAI embeddings, Groq SDK |
-| Documents and reports | PyPDF2, pdfminer, ReportLab |
+| Documents and reports | Unstructured, pypdf, ReportLab |
 
 ## Run it locally
 
@@ -73,19 +70,20 @@ npm install
 npm run dev                                       # http://localhost:3000
 
 # backend, in a second terminal
-python -m venv .venv && source .venv/bin/activate
+python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python backend.py                                 # http://localhost:5000
 ```
 
 Keys you need: Clerk (`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`), `GROQ_API_KEY`, and `OPENAI_API_KEY` for document embeddings. Image and PDF export also need wkhtmltopdf (wkhtmltoimage) installed on the machine.
 
+Asking questions about PDFs also needs `pip install "unstructured[pdf]"` plus the Poppler and Tesseract system packages. It is not in `requirements.txt` because it pulls in PyTorch.
+
 ## Known limits
 
 - `backend.py` is one file of about 7,000 lines; splitting it into Flask blueprints (files, stats, dashboards, AI, export) is the obvious next step.
 - One shared SQLite file for all users; fine locally, not for concurrent production use.
-- The Hono API route under `src/app/api/[...route]` is commented out; the Flask backend does the work.
-- No automated tests.
+- Only one automated test so far: `python -m unittest discover tests`.
 
 ## Side experiment: fine-tuning Llama 3 8B
 
@@ -96,7 +94,6 @@ Keys you need: Clerk (`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`), 
 ```
 src/app/(dashboard)/upload/         upload, table editor, stats, pivots, calculator
 src/app/(dashboard)/board/          React Flow canvas, nodes, themes, layouts, export
-src/app/(dashboard)/DataWorkspace/  analysis workspace
 src/app/api/ai/dashboard/           AI dashboard generation (Groq)
 src/features/sqlite/                file list, content and delete hooks
 backend.py                          Flask app and routes

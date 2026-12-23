@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useCallback, useEffect } from 'react';
-import { useUser } from '@clerk/clerk-react';
+import { useUser } from '@clerk/nextjs';
 import useFilesList from '@/features/sqlite/api/file-list';
 import { handleUseCSV,TableInfo } from '@/features/sqlite/api/file-content';
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -450,17 +450,8 @@ const [showVideoModal, setShowVideoModal] = useState<boolean>(false);
     setMaximizedChart(prev => prev === chartId ? null : chartId);
   }, []);
 
-  const handleGraphAreaClick = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+  const handleGraphAreaClick = useCallback((position: { x: number; y: number }) => {
     if (maximizedChart || mode === 'none') return;
-
-    const flowContainer = e.currentTarget.closest('.react-flow');
-    if (!flowContainer) return;
-
-    const rect = flowContainer.getBoundingClientRect();
-    const position = {
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top
-    };
 
     if (mode === 'chart') {
       setClickPosition(position);

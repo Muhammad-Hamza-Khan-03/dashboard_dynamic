@@ -1,0 +1,29 @@
+# Direct imports only. Regenerate: uv pip compile requirements.in -o requirements.txt --universal -p 3.12
+Flask
+Flask-Caching
+flask-cors
+Werkzeug
+python-dotenv
+numpy<2
+pandas<3
+scipy
+matplotlib
+plotly
+pyecharts==2.0.8  # 2.1 switches to ECharts 6, where axis labels overlap the zoom slider
+openpyxl
+xlrd
+lxml
+pypdf
+reportlab
+pillow
+imgkit
+nltk
+unstructured
+insightai
+# held on 0.3: the 1.x line is an API migration
+langchain<1
+langchain-core<1
+langchain-community<1
+langchain-groq<1
+langchain-openai<1
+langchain-chroma<1

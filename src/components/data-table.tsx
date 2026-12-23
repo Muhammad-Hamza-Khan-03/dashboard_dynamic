@@ -258,7 +258,7 @@ export function DataTable({
           {Object.entries(currentFilters).map(([column, value]) => (
             <div key={column} className="bg-primary/10 text-primary px-2 py-1 rounded-md text-sm">
               {column}: {typeof value === 'object' ? (
-                `${value?.min || '*'} - ${value?.max || '*'}` as React.ReactNode
+                `${(value as { min?: number }).min || '*'} - ${(value as { max?: number }).max || '*'}` as React.ReactNode
               ) : (
                 value as React.ReactNode
               )}
