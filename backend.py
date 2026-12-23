@@ -15,7 +15,7 @@ import sqlite3
 import io
 import logging
 import xml.etree.ElementTree as ET
-import PyPDF2
+import pypdf
 from werkzeug.utils import secure_filename
 import uuid
 import os
@@ -62,7 +62,7 @@ from pdf_layout import *
 matplotlib.use('Agg')
 
 app = Flask(__name__)
-cache = Cache(app, config={'CACHE_TYPE': 'simple'})
+cache = Cache(app, config={'CACHE_TYPE': 'SimpleCache'})
 CORS(app)
 logging.basicConfig(level=logging.DEBUG)
 CACHE_TIMEOUT = 300  # Cache timeout in seconds
@@ -3912,7 +3912,7 @@ def update_blob(user_id, filename):
         elif file_extension == 'pdf':
             # We can't easily update PDF content, so we'll create a new PDF with the data
             output = io.BytesIO()
-            pdf = PyPDF2.PdfWriter()
+            pdf = pypdf.PdfWriter()
             page = pdf.add_blank_page(width=612, height=792)
             page.insert_text(50, 700, str(df))
             pdf.write(output)
