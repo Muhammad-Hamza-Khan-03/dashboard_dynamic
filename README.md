@@ -38,6 +38,7 @@ flowchart LR
     auth["Clerk sign-in<br/>middleware"]
     upload["/upload<br/>table editor, stats, pivots"]
     board["/board<br/>React Flow canvas"]
+    chat["/Chat<br/>InsightAI and PDF questions"]
     aiapi["/api/ai/dashboard<br/>Groq"]
   end
   subgraph flask["Flask backend (port 5000), about 60 routes"]
@@ -53,6 +54,8 @@ flowchart LR
   upload --> stats --> db
   board --> exp
   board -->|save dashboard| db
+  chat --> qa --> db
+  chat --> doc --> vec
   aiapi --> groq[("Groq API")]
 ```
 
