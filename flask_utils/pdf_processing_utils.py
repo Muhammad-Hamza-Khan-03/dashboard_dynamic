@@ -16,7 +16,7 @@ from langchain_groq import ChatGroq
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-from langchain_community.vectorstores import Chroma
+from langchain_core.vectorstores import InMemoryVectorStore
 from langchain.storage import InMemoryStore
 from langchain_core.documents import Document
 from langchain.retrievers.multi_vector import MultiVectorRetriever
@@ -54,16 +54,16 @@ def get_model(model_name):
     return ChatGroq(model=model_name)
 
 def store_document_embeddings(connection_pool, file_id, user_id, chunks, db_directory="chroma_db"):
-    """Store document chunks in Chroma DB for vector search."""
+    """Embed document chunks and save them to disk for vector search."""
     try:
-        # Create Chroma DB directory
+        # One directory per file
         persist_directory = os.path.join(db_directory, f"file_{file_id}")
         os.makedirs(persist_directory, exist_ok=True)
         
         # Initialize embeddings
         embeddings = OpenAIEmbeddings()
         
-        # Create Document objects for Chroma
+        # Create Document objects
         documents = []
         for chunk in chunks:
             if hasattr(chunk, 'text') and chunk.text:
@@ -79,13 +79,9 @@ def store_document_embeddings(connection_pool, file_id, user_id, chunks, db_dire
                 )
                 documents.append(doc)
         
-        # Create and persist Chroma DB
-        vectorstore = Chroma.from_documents(
-            documents=documents,
-            embedding=embeddings,
-            persist_directory=persist_directory
-        )
-        vectorstore.persist()
+        # shortcut: whole index held in memory per query, move to a vector database if documents get large
+        vectorstore = InMemoryVectorStore.from_documents(documents, embeddings)
+        vectorstore.dump(os.path.join(persist_directory, "vectors.json"))
         
         # Track Chroma DB location in your database
         with connection_pool.get_connection() as conn:
